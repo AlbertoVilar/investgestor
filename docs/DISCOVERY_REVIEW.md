@@ -53,3 +53,6 @@ A especificação inicial e suas fontes S1–S13 foram preservadas. Evidências 
 
 ## Gate
 Discovery está documentado para revisão. O harness foi validado pela verificação de presença e leitura integral dos arquivos. Produto, custos, licenças e legal seguem parciais conforme pendências; não declaro esses gates concluídos. A próxima etapa depende de aprovação do Reviewer e não constitui autorização de implementação.
+
+## Aditivo — autorização para a fundação técnica
+Após esta revisão, o Product Owner encaminhou IG-FOUNDATION-01 no chat de diretrizes e autorizou o bootstrap, a criação do repositório público, os commits iniciais e o push. A stack aprovada e o caminho local são registrados em DECISIONS.md. A implementação inicial cobre conta/carteira; email verification, recuperação de senha, operações financeiras e demais módulos permanecem próximos incrementos, não declarados concluídos.
