@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Entrar · InvestGestor</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><main class="shell narrow">
+  <a class="brand" th:href="@{/}"><span class="mark">IG</span><span>InvestGestor</span></a>
+  <section class="panel">
+    <p class="eyebrow">Bem-vindo de volta</p><h1>Entrar</h1>
+    <p class="notice" th:if="${param.registered}">Conta criada. Entre para continuar.</p>
+    <p class="error" th:if="${param.error}">Email ou senha inválidos.</p>
+    <form method="post" th:action="@{/login}">
+      <label for="username">Email</label><input id="username" name="username" type="email" autocomplete="username" required>
+      <label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="button primary full" type="submit">Entrar</button>
+    </form>
+    <p class="muted">Ainda não tem conta? <a th:href="@{/register}">Criar conta</a></p>
+  </section>
+</main></body></html>

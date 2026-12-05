@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Carteiras · InvestGestor</title><link rel="stylesheet" th:href="@{/css/app.css}"></head>
+<body><main class="shell">
+  <header class="topbar"><a class="brand" th:href="@{/dashboard}"><span class="mark">IG</span><span>InvestGestor</span></a>
+    <form method="post" th:action="@{/logout}"><button class="link-button" type="submit">Sair</button></form></header>
+  <section class="welcome"><p class="eyebrow">Minha área</p><h1>Suas carteiras</h1><p class="muted" th:text="${email}"></p></section>
+  <section class="panel">
+    <h2>Criar carteira</h2>
+    <form class="inline-form" method="post" th:action="@{/portfolios}" th:object="${form}">
+      <div><label for="name">Nome</label><input id="name" th:field="*{name}" maxlength="80" placeholder="Ex.: Longo prazo" required><span class="field-error" th:errors="*{name}"></span></div>
+      <div><label for="baseCurrency">Moeda-base</label><input id="baseCurrency" th:field="*{baseCurrency}" maxlength="3" pattern="[A-Za-z]{3}" required></div>
+      <button class="button primary" type="submit">Adicionar</button>
+    </form>
+  </section>
+  <section class="portfolio-grid" aria-label="Carteiras">
+    <article class="portfolio-card" th:each="portfolio : ${portfolios}">
+      <p class="eyebrow" th:text="${portfolio.baseCurrency}"></p>
+      <h2 th:text="${portfolio.name}"></h2>
+      <p class="muted">Carteira privada</p>
+    </article>
+    <p class="empty" th:if="${#lists.isEmpty(portfolios)}">Sua primeira carteira aparecerá aqui.</p>
+  </section>
+</main></body></html>
